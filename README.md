@@ -177,7 +177,7 @@ The project is being developed incrementally. The vision describes the intended 
 
 ```bash
 cp .env.example .env
-npm install
+npm ci
 npm run build
 npm start
 ```
@@ -186,6 +186,12 @@ For local development with Vite middleware:
 
 ```bash
 npm run dev
+```
+
+To run the test suite (Node.js `node:test` via `tsx`):
+
+```bash
+npm test
 ```
 
 ### Data Persistence & Encryption Master Key
@@ -233,7 +239,7 @@ Authorized administrators can download `nawah-deploy-kit.zip` from the **Deploy 
 - `src/`, `drizzle/`, and `templates/`
 - `integrations/` (`continue-config.yaml`, `git-pr-webhook.mjs`, `slack-adapter.mjs`)
 
-Unzip it on a clean host and run `docker compose up -d --build` (or `npm install && npm run build && npm start`).
+Unzip it on a clean host and run `docker compose up -d --build` (or `npm ci && npm run build && npm start`).
 
 ---
 

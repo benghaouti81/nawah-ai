@@ -4,8 +4,8 @@ WORKDIR /app
 # Install native build dependencies for better-sqlite3 fallback compilation and CA certificates
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ ca-certificates && rm -rf /var/lib/apt/lists/*
 
-COPY package.json package-lock.json* bun.lock* ./
-RUN npm install && npm cache clean --force
+COPY package.json package-lock.json ./
+RUN npm ci && npm cache clean --force
 
 COPY . .
 RUN npm run build
